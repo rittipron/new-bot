@@ -1,7 +1,7 @@
 node_modules/
 dist/
 .env
-data/storage.json
+data/
 *.log
 .DS_Store
 

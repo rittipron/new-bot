@@ -1,9 +1,11 @@
 // SKILL-002: Ollama Fallback Chain
 // SKILL-003: Strip Markdown from Ollama JSON response
+// SKILL-013: Google Translate for Thai summaries
 import axios from 'axios';
 import { OLLAMA_URL, OLLAMA_MODEL, OLLAMA_TIMEOUT_MS } from '../utils/config';
 import { withRetry } from '../utils/helpers';
 import { logger } from '../utils/logger';
+import { translateToThai } from '../utils/translator';
 import type { AnalysisResult, OllamaRequest, OllamaResponse, NewsCategory } from '../types/index';
 import {
   buildAnalysisPrompt,
@@ -91,6 +93,9 @@ export async function analyzeArticle(
     const result = parseAnalysisJson(raw);
     if (result) {
       logger.debug('Ollama', `Master prompt succeeded for: ${title}`);
+      // SKILL-013: override Ollama Thai with Google Translate if available
+      const translated = await translateToThai(result.summaryEn);
+      if (translated) result.summaryTh = translated;
       return result;
     }
     logger.warn('Ollama', 'Master prompt returned unparseable JSON, falling back');
@@ -110,7 +115,10 @@ export async function analyzeArticle(
       ]);
 
     const summaryEn = summaryEnResult.status === 'fulfilled' ? summaryEnResult.value : title;
-    const summaryTh = summaryThResult.status === 'fulfilled' ? summaryThResult.value : title;
+    // SKILL-013: prefer Google Translate; fall back to Ollama translation
+    const translatedTh = await translateToThai(summaryEn);
+    const summaryTh = translatedTh
+      ?? (summaryThResult.status === 'fulfilled' ? summaryThResult.value : title);
 
     const rawCat = (categoryResult.status === 'fulfilled' ? categoryResult.value : feedCategory)
       .trim()
@@ -130,5 +138,6 @@ export async function analyzeArticle(
   }
 
   // Tier 3: Static defaults — never crash the pipeline
-  return { ...DEFAULT_RESULT, summaryEn: title, summaryTh: title, category: feedCategory };
+  const tier3Th = await translateToThai(title);
+  return { ...DEFAULT_RESULT, summaryEn: title, summaryTh: tier3Th ?? title, category: feedCategory };
 }

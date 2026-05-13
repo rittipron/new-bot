@@ -156,6 +156,42 @@ npm run start
 
 ---
 
+### 🐳 Alternative: Run with Docker
+
+Runs the bot + LibreTranslate (Thai translation) in containers. Ollama still runs on the host.
+
+**Prerequisites:** Docker + Docker Compose
+
+```bash
+# 1. Copy and fill in your credentials
+cp .env.example .env
+# Edit .env: set DISCORD_BOT_TOKEN and DISCORD_GUILD_ID
+
+# 2. Start everything (first run downloads LibreTranslate Thai model ~500MB)
+docker compose up -d
+
+# 3. Watch logs
+docker compose logs -f bot
+docker compose logs -f libretranslate
+
+# 4. Stop
+docker compose down
+
+# 5. Stop and wipe all data / volumes
+docker compose down -v
+```
+
+**Network topology inside Docker:**
+```
+Discord API  ←→  [bot container]  →  [libretranslate:5000]  (internal)
+                        ↓
+               host.docker.internal:11434  (Ollama on host)
+```
+
+> ⚠️ Ollama must still be running on the host (`ollama serve`) before starting Docker.
+
+---
+
 ## 📋 Available Commands
 
 | Command | Description |

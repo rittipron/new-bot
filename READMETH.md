@@ -145,6 +145,54 @@ npm start
 
 ---
 
+### 🐳 หรือรันผ่าน Docker (แนะนำสำหรับ Production)
+
+รันบอท + LibreTranslate (แปลภาษาไทย) ใน Container อัตโนมัติ  
+Ollama ยังคงรันบนเครื่อง host ตามเดิม
+
+**สิ่งที่ต้องมี:** Docker + Docker Compose
+
+```bash
+# 1. คัดลอก .env และกรอก token
+cp .env.example .env
+# แก้ไข .env: ใส่ DISCORD_BOT_TOKEN และ DISCORD_GUILD_ID
+
+# 2. เปิดใช้งานทั้งหมด (รอบแรกจะ download Thai model ~500MB)
+docker compose up -d
+
+# 3. ดู log แบบ real-time
+docker compose logs -f bot
+docker compose logs -f libretranslate
+
+# 4. ปิด
+docker compose down
+
+# 5. ปิดและลบข้อมูลทั้งหมด
+docker compose down -v
+```
+
+**การทำงานภายใน Docker:**
+```
+Discord API  ←→  [bot container]  →  [libretranslate:5000]  (ภายใน Docker)
+                        ↓
+               host.docker.internal:11434  (Ollama บนเครื่อง host)
+```
+
+> ⚠️ ต้องรัน Ollama บนเครื่องก่อนเสมอ (`ollama serve`) ก่อนที่จะ `docker compose up`
+
+**คำสั่งที่ใช้บ่อย:**
+
+| คำสั่ง | คำอธิบาย |
+|---|---|
+| `docker compose up -d` | เปิดทุก service ใน background |
+| `docker compose down` | ปิดทุก service |
+| `docker compose logs -f bot` | ดู log ของบอท |
+| `docker compose restart bot` | restart เฉพาะบอท |
+| `docker compose pull` | อัปเดต image ล่าสุด |
+| `docker compose build --no-cache` | build image บอทใหม่ทั้งหมด |
+
+---
+
 ## วิธีแก้ไขและปรับแต่ง
 
 ### เพิ่ม / เปลี่ยน RSS Feed

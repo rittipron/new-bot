@@ -16,6 +16,13 @@ function optionalEnv(key: string, defaultValue: string): string {
 export const DISCORD_BOT_TOKEN = requireEnv('DISCORD_BOT_TOKEN');
 export const DISCORD_GUILD_ID = requireEnv('DISCORD_GUILD_ID');
 
+// ─── LibreTranslate ──────────────────────────────────────────────────────────
+
+// Self-hosted default: http://localhost:5000
+// Public free instance: https://translate.argosopentech.com
+export const LIBRETRANSLATE_URL = optionalEnv('LIBRETRANSLATE_URL', 'http://localhost:5000');
+export const LIBRETRANSLATE_API_KEY = optionalEnv('LIBRETRANSLATE_API_KEY', '');
+
 // ─── Ollama ──────────────────────────────────────────────────────────────────
 
 export const OLLAMA_URL = optionalEnv('OLLAMA_URL', 'http://localhost:11434');

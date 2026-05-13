@@ -1,0 +1,42 @@
+services:
+
+  # ── LibreTranslate (Python) ──────────────────────────────────────────────────
+  libretranslate:
+    image: libretranslate/libretranslate:latest
+    container_name: libretranslate
+    restart: unless-stopped
+    # ไม่ expose port ออก host — bot เข้าถึงผ่าน Docker internal network เท่านั้น
+    # list format: ป้องกัน YAML parse เป็น string เดียวแล้วส่งผิด argument ให้ gunicorn
+    command: ["--load-only", "en,th"]
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:5000/languages')"]
+      interval: 30s
+      timeout: 15s
+      retries: 8
+      start_period: 180s  # first run downloads Thai model (~500MB)
+    volumes:
+      # mount .local ทั้งหมด (ไม่ลึกเกิน) — container user มีสิทธิ์เขียนได้
+      - libretranslate_data:/home/libretranslate/.local
+
+  # ── AI Discord News Bot (Node.js) ────────────────────────────────────────────
+  bot:
+    build: .
+    container_name: news-bot
+    restart: unless-stopped
+    depends_on:
+      libretranslate:
+        condition: service_healthy
+    env_file:
+      - .env
+    environment:
+      # Override .env values for Docker networking
+      - LIBRETRANSLATE_URL=http://libretranslate:5000
+      # Ollama runs on host machine — host.docker.internal works on Mac & Linux
+      - OLLAMA_URL=http://host.docker.internal:11434
+    extra_hosts:
+      - "host.docker.internal:host-gateway"   # Linux compatibility
+    volumes:
+      - ./data:/app/data   # persist storage.json between restarts
+
+volumes:
+  libretranslate_data:   # persist downloaded language models
