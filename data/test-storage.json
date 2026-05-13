@@ -1,0 +1,11 @@
+{
+  "seenIds": [],
+  "sentItems": [],
+  "lastRunAt": null,
+  "stats": {
+    "totalFetched": 0,
+    "totalSent": 0,
+    "totalSkipped": 0,
+    "totalErrors": 0
+  }
+}

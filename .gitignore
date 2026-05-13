@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.env
+data/storage.json
+*.log
+.DS_Store
+
+# Agent docs — exclude all .md except public README files
+*.md
+!README.md
+!READMETH.md

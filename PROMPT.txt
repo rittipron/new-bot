@@ -1,0 +1,108 @@
+PROJECT PROMPT — AI Discord News Bot You are a Senior Fullstack Engineer and AI System Architect. Create a complete production-ready Discord AI News Bot project. TECH STACK Frontend:
+
+None (CLI project only) Backend:
+Node.js
+TypeScript Libraries:
+discord.js
+rss-parser
+axios
+dotenv
+node-cron
+fs-extra AI:
+Ollama Local LLM
+Use localhost API Storage:
+JSON file storage only Environment:
+macOS compatible
+Docker optional PROJECT GOAL Create a Discord bot that automatically fetches news from multiple RSS sources, uses AI to summarize and classify news, then sends beautiful Discord embeds into categorized channels. FEATURES
+RSS News Fetcher Fetch news from: IT
+TechCrunch
+The Verge
+Ars Technica AI
+OpenAI
+Hugging Face
+Google AI Blog Stock / Economy
+Reuters Business
+CNBC Markets Disease / Health
+WHO
+CDC Oil
+OilPrice.com Gold
+Kitco Thai Lottery
+configurable source placeholder
+AI Processing Use Ollama API: __http://localhost:11434__ Model:
+qwen3:8b AI must:
+summarize news
+translate to Thai
+classify category
+generate tags
+detect importance
+Categories Supported categories:
+IT
+AI
+STOCK
+ECONOMY
+DISEASE
+OIL
+GOLD
+LOTTERY
+Discord Embed Create beautiful embeds including:
+title
+summary
+source
+thumbnail
+tags
+published date
+read more URL
+Duplicate Detection Prevent duplicate news using:
+URL hash
+stored JSON cache
+Storage Use JSON files only. Structure: /data sent-news.json config.json cache.json
+Scheduler Run automatically every 5 minutes using node-cron.
+Folder Structure /news-bot /src /ai /discord /rss /scheduler /storage /types /utils /data .env package.json tsconfig.json README.md
+Discord Channels Auto route news by category: AI -> #ai-news IT -> #it-news STOCK -> #stock-news ECONOMY -> #world-economy DISEASE -> #disease-news OIL -> #oil-news GOLD -> #gold-news LOTTERY -> #thai-lottery
+Environment Variables Required:
+DISCORD_BOT_TOKEN
+OLLAMA_URL
+DISCORD_GUILD_ID
+Requirements
+clean architecture
+reusable services
+async/await
+TypeScript strict mode
+error handling
+retry logic
+logging
+comments
+production-ready code
+AI Prompt Requirements Create centralized prompt templates for:
+summarize
+classify
+tag generation
+importance scoring
+README Generate professional README including:
+installation
+setup
+Ollama setup
+Discord setup
+run commands
+architecture overview
+screenshots placeholder
+Commands Include:
+npm install
+npm run dev
+npm run build
+npm run start
+Extra Features Implement:
+breaking news detection
+keyword alerts
+configurable RSS feeds
+configurable categories OUTPUT FORMAT Generate:
+Full folder structure
+package.json
+tsconfig.json
+All source code
+README
+Example .env
+Example JSON data files
+Discord embed example
+AI prompt templates
+Step-by-step setup guide The code must be clean, modular, scalable, and portfolio-quality.
