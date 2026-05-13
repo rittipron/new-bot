@@ -32,7 +32,8 @@ async function callOllama(prompt: string): Promise<string> {
     model: OLLAMA_MODEL,
     prompt,
     stream: false,
-    options: { temperature: 0.3, num_predict: 512 },
+    // num_predict 2048: qwen3 thinking mode consumes tokens before JSON output
+    options: { temperature: 0.3, num_predict: 2048 },
   };
 
   const res = await axios.post<OllamaResponse>(
@@ -44,10 +45,11 @@ async function callOllama(prompt: string): Promise<string> {
   return res.data.response.trim();
 }
 
-// SKILL-003: Strip markdown fences and extract the first JSON object
+// SKILL-003: Strip thinking blocks + markdown fences, then extract the first JSON object
 function parseAnalysisJson(raw: string): AnalysisResult | null {
   try {
     const cleaned = raw
+      .replace(/<think>[\s\S]*?<\/think>/gi, '') // strip qwen3 thinking blocks
       .replace(/```json\s*/gi, '')
       .replace(/```\s*/g, '')
       .trim();

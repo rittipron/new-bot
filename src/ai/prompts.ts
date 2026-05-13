@@ -25,8 +25,9 @@ Rules:
 - category: pick exactly one from the list above
 - tags: 3-5 short English keywords
 - importance: integer 1-10 (10 = global breaking news, 1 = minor update)
-- summaryTh: must be in Thai language
-- Respond ONLY with the JSON object, nothing else`;
+- summaryTh: must be written in Thai language (ภาษาไทย)
+- Respond ONLY with the JSON object, nothing else
+/no_think`;
 }
 
 // Fallback: summary only
